@@ -11,6 +11,18 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({
   onClearAll,
   onRefineSearch,
 }) => {
+  const [keywords, setKeywords] = React.useState<string[]>([
+    "Chemical",
+    "Artificial Intelligence",
+  ]);
+  const [companies, setCompanies] = React.useState<string[]>([
+    "Google",
+    "Microsoft",
+  ]);
+  const [datePosted, setDatePosted] = React.useState<string>("All");
+  const [jobType, setJobType] = React.useState<string>("Full time");
+  const [employmentModel, setEmploymentModel] =
+    React.useState<string>("On-site");
   return (
     <div className="flex flex-col items-start gap-3 w-[21.9375rem]">
       <div className="flex flex-col items-start gap-6 p-5 rounded-tl-[1.25rem] rounded-bl-[1.25rem] border-t border-b border-l border-[#eee]">
@@ -29,10 +41,26 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({
         <div className="flex flex-col items-start gap-4 w-full">
           <FilterSection title="Date Posted">
             <div className="flex flex-wrap gap-2.5 w-full">
-              <FilterChip label="All" isSelected />
-              <FilterChip label="Last month" />
-              <FilterChip label="Last 24 hours" />
-              <FilterChip label="Last week" />
+              <FilterChip
+                label="All"
+                isSelected={datePosted === "All"}
+                onClick={() => setDatePosted("All")}
+              />
+              <FilterChip
+                label="Last month"
+                isSelected={datePosted === "Last month"}
+                onClick={() => setDatePosted("Last month")}
+              />
+              <FilterChip
+                label="Last 24 hours"
+                isSelected={datePosted === "Last 24 hours"}
+                onClick={() => setDatePosted("Last 24 hours")}
+              />
+              <FilterChip
+                label="Last week"
+                isSelected={datePosted === "Last week"}
+                onClick={() => setDatePosted("Last week")}
+              />
             </div>
           </FilterSection>
 
@@ -40,9 +68,21 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
           <FilterSection title="Job preference">
             <div className="flex items-start gap-2.5">
-              <FilterChip label="Full time" isSelected />
-              <FilterChip label="Part time" />
-              <FilterChip label="Freelance" />
+              <FilterChip
+                label="Full time"
+                isSelected={jobType === "Full time"}
+                onClick={() => setJobType("Full time")}
+              />
+              <FilterChip
+                label="Part time"
+                isSelected={jobType === "Part time"}
+                onClick={() => setJobType("Part time")}
+              />
+              <FilterChip
+                label="Freelance"
+                isSelected={jobType === "Freelance"}
+                onClick={() => setJobType("Freelance")}
+              />
             </div>
           </FilterSection>
 
@@ -50,9 +90,21 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
           <FilterSection title="Employment Model">
             <div className="flex items-start gap-2.5">
-              <FilterChip label="On-site" isSelected />
-              <FilterChip label="Remote" />
-              <FilterChip label="Hybrid" />
+              <FilterChip
+                label="On-site"
+                isSelected={employmentModel === "On-site"}
+                onClick={() => setEmploymentModel("On-site")}
+              />
+              <FilterChip
+                label="Remote"
+                isSelected={employmentModel === "Remote"}
+                onClick={() => setEmploymentModel("Remote")}
+              />
+              <FilterChip
+                label="Hybrid"
+                isSelected={employmentModel === "Hybrid"}
+                onClick={() => setEmploymentModel("Hybrid")}
+              />
             </div>
           </FilterSection>
 
@@ -65,18 +117,17 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({
               className="w-full py-3 px-4 rounded-[0.625rem] border border-[#d9d9d9] bg-[#f8f9fe]  font-poppins leading-[150%] focus:outline-none focus:border-[#502f99]"
             />
             <div className="flex items-start gap-2.5">
-              <FilterChip
-                label="Chemical"
-                isSelected
-                removable
-                onRemove={() => {}}
-              />
-              <FilterChip
-                label="Artificial Intelligence"
-                isSelected
-                removable
-                onRemove={() => {}}
-              />
+              {keywords.map((keyword) => (
+                <FilterChip
+                  key={keyword}
+                  label={keyword}
+                  isSelected
+                  removable
+                  onRemove={() => {
+                    setKeywords((prev) => prev.filter((k) => k !== keyword));
+                  }}
+                />
+              ))}
             </div>
           </FilterSection>
 
@@ -89,18 +140,17 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({
               className="w-full py-3 px-4 rounded-[0.625rem] border border-[#d9d9d9] bg-[#f8f9fe]  font-poppins leading-[150%] focus:outline-none focus:border-[#502f99]"
             />
             <div className="flex items-start gap-2.5">
-              <FilterChip
-                label="Google"
-                isSelected
-                removable
-                onRemove={() => {}}
-              />
-              <FilterChip
-                label="Microsoft"
-                isSelected
-                removable
-                onRemove={() => {}}
-              />
+              {companies.map((company) => (
+                <FilterChip
+                  key={company}
+                  label={company}
+                  isSelected
+                  removable
+                  onRemove={() => {
+                    setCompanies((prev) => prev.filter((c) => c !== company));
+                  }}
+                />
+              ))}
             </div>
           </FilterSection>
         </div>

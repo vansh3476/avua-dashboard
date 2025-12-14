@@ -3,7 +3,7 @@ import { SearchOutlined, DownOutlined } from "@ant-design/icons";
 export default function SearchBar() {
   return (
     <div className="mb-2">
-      <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 bg-white rounded-[34px] border border-custom-border shadow-[0_4px_19.1px_rgba(69,25,131,0.12)] p-4 sm:px-6 sm:py-5">
+      <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 bg-white rounded-[50px] border border-custom-border shadow-[0_4px_19.1px_rgba(69,25,131,0.12)] p-4 sm:px-6 sm:py-5">
         <div className="flex-1 w-full flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
           <div className="flex-1 w-full">
             <div className="flex flex-col gap-0.5">
@@ -31,7 +31,7 @@ export default function SearchBar() {
                   placeholder="Search Location"
                   className="text-sm sm:text-base outline-none bg-transparent placeholder:text-text-body/40 w-[129px]"
                 />
-                <DownOutlined className="text-xs sm:text-sm" />
+                <DownOutlined className="w-2.5 h-2.5" />
               </div>
             </div>
           </div>

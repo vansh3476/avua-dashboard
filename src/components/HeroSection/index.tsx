@@ -16,7 +16,7 @@ export default function HeroSection() {
 
         <SearchBar />
 
-        <p className="text-text-placeholder text-xs sm:text-[13px] font-light ml-[49%]">
+        <p className="font-poppins italic text-text-placeholder text-xs sm:text-[13px] font-light ml-[49%]">
           Most openings are based in the US.
         </p>
       </div>
